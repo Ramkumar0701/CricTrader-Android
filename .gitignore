@@ -1,0 +1,7 @@
+.env
+auth_config.json
+data/*.db
+data/*.log
+__pycache__/
+*.pyc
+venv/

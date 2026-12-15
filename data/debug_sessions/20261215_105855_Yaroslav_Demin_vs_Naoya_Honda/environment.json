@@ -1,0 +1,63 @@
+{
+  "captured_at": "2026-12-15T10:58:55.386442+05:30",
+  "match": "Yaroslav Demin vs Naoya Honda",
+  "page_url_at_capture": "about://blank",
+  "browser_name": "chromium",
+  "browser_version": "160.0.8195.19",
+  "headless_configured": false,
+  "python_version": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "viewport": {
+    "width": 1440,
+    "height": 950
+  },
+  "process_timezone": [
+    "India Standard Time",
+    "India Daylight Time"
+  ],
+  "process_timezone_offset_seconds": 19800,
+  "proxy_environment_present": false,
+  "proxy_values_logged": false,
+  "credential_values_logged": false,
+  "request_response_bodies_captured": false,
+  "deployment_metadata": {
+    "northflank_deployment_sha_present": false,
+    "northflank_deployment_branch": "",
+    "northflank_deployment_repo_present": false
+  },
+  "runtime_variable_presence_only": {
+    "PROTRADER_USERNAME": true,
+    "PROTRADER_PASSWORD": true,
+    "PROTRADER_LOGIN_URL": true,
+    "PROTRADER_BASE_URL": true,
+    "CRICTRADER_HEADLESS": true,
+    "CRICTRADER_DATA_DIR": true,
+    "REFRESH_SECONDS": true,
+    "HTTP_PROXY": false,
+    "HTTPS_PROXY": false,
+    "ALL_PROXY": false
+  },
+  "browser_runtime": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36",
+    "language": "en-US",
+    "languages": [
+      "en-US",
+      "en"
+    ],
+    "platform": "Win32",
+    "timezone": "Asia/Calcutta",
+    "timezone_offset_minutes": -330,
+    "online": true,
+    "cookie_enabled": true,
+    "webdriver": true,
+    "screen": {
+      "width": 1440,
+      "height": 950,
+      "colorDepth": 24
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 950
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "username": "YOUR_MOBILE_NUMBER",
+  "password_hash": "GENERATED_BY_setup_auth.py",
+  "otp_email": "ramkumarrs07011999@gmail.com",
+  "smtp_email": "YOUR_GMAIL_ADDRESS",
+  "smtp_app_password": "YOUR_16_CHAR_GMAIL_APP_PASSWORD",
+  "jwt_secret": "GENERATED_AUTOMATICALLY"
+}

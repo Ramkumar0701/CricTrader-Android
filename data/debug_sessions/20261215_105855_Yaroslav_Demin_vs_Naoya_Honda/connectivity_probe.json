@@ -1,0 +1,57 @@
+{
+  "captured_at": "2026-12-15T10:58:55.607570+05:30",
+  "host": "api.iceexchange.com",
+  "credentials_sent": false,
+  "auth_post_sent": false,
+  "checks": [
+    {
+      "method": "OPTIONS",
+      "url": "https://api.iceexchange.com/api/auth/signin",
+      "status": 403,
+      "seconds": 0.687,
+      "headers": {
+        "server": "awselb/2.0",
+        "content-type": "text/html"
+      },
+      "transport_ok": true
+    },
+    {
+      "method": "GET",
+      "url": "https://api.iceexchange.com/exchange/v2/dashboard/getSiteProfile",
+      "status": 403,
+      "seconds": 0.719,
+      "headers": {
+        "server": "awselb/2.0",
+        "content-type": "text/html"
+      },
+      "transport_ok": true
+    },
+    {
+      "method": "GET",
+      "url": "https://api.iceexchange.com/exchange/v1/dashboard/getSignUpMaster",
+      "status": 403,
+      "seconds": 0.719,
+      "headers": {
+        "server": "awselb/2.0",
+        "content-type": "text/html"
+      },
+      "transport_ok": true
+    }
+  ],
+  "dns": {
+    "ok": true,
+    "addresses": [
+      "108.128.50.205",
+      "34.250.191.28",
+      "52.208.90.140"
+    ]
+  },
+  "tls": {
+    "ok": true,
+    "seconds": 0.532,
+    "version": "TLSv1.2",
+    "cipher": "ECDHE-RSA-AES128-GCM-SHA256",
+    "certificate_subject": "((('commonName', '*.iceexchange.com'),),)",
+    "certificate_expiry": "Apr 20 23:59:59 2027 GMT"
+  }
+}
