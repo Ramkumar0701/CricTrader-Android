@@ -1,0 +1,43 @@
+name: Build CricTrader React Native APK
+on:
+  push:
+    branches: [react-native-autologin]
+    paths: ['crictrader-rn/**', '.github/workflows/build-react-native-apk.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: crictrader-rn/package.json
+      - name: Install JavaScript dependencies
+        working-directory: crictrader-rn
+        run: npm install
+      - name: Validate Expo project
+        working-directory: crictrader-rn
+        run: npx expo install --check
+      - name: Generate native Android project
+        working-directory: crictrader-rn
+        run: npx expo prebuild --platform android --non-interactive
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-37 build-tools;37.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.4.1'
+      - name: Build debug APK
+        working-directory: crictrader-rn/android
+        run: gradle --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CricTrader-ReactNative-debug-apk
+          path: crictrader-rn/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
