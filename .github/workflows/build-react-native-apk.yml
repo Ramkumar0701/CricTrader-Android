@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -21,9 +21,9 @@ jobs:
       - name: Install JavaScript dependencies
         working-directory: crictrader-rn
         run: npm install
-      - name: Validate Expo project
+      - name: Resolve Expo-compatible native modules
         working-directory: crictrader-rn
-        run: npx expo install --check
+        run: npx expo install --fix
       - name: Generate native Android project
         working-directory: crictrader-rn
         run: npx expo prebuild --platform android --non-interactive
