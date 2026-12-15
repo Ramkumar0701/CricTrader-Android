@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "CricTrader",
+    "slug": "crictrader-autologin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.ramkumar.crictrader",
+      "versionCode": 1,
+      "permissions": ["INTERNET"]
+    }
+  }
+}
