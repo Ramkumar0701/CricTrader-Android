@@ -120,10 +120,19 @@ class ProTraderScraper:
         self.pw = sync_playwright().start()
         try:
             launch_args = ["--disable-dev-shm-usage"] if os.name != "nt" else []
-            self.browser = self.pw.chromium.launch(headless=True, args=launch_args, proxy=playwright_proxy())
-            self.context = self.browser.new_context(viewport={"width":1440,"height":950})
+            proxy = playwright_proxy()
+            print(f"[SCRAPER] Launching Chromium (proxy={proxy['server'] if proxy else 'direct'})", flush=True)
+            self.browser = self.pw.chromium.launch(headless=True, args=launch_args, proxy=proxy)
+            self.context = self.browser.new_context(
+                viewport={"width": 1440, "height": 950},
+                user_agent=(
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/131.0.0.0 Safari/537.36"
+                ),
+            )
             self.page = self.context.new_page()
-            self.page.set_default_timeout(10000)
+            self.page.set_default_timeout(12000)
             self.page.on("crash", self._on_page_crash)
             self._browser_crashed = False
         except Exception:
@@ -524,7 +533,7 @@ class ProTraderScraper:
         for selector in selectors:
             try:
                 target = self.page.locator(selector).first
-                target.wait_for(state="visible", timeout=7000)
+                target.wait_for(state="visible", timeout=12000)
                 target.scroll_into_view_if_needed(timeout=3000)
                 target.click(timeout=7000)
                 self.page.wait_for_function("""sport => {
@@ -543,7 +552,15 @@ class ProTraderScraper:
         )
 
     def _load_category(self, tab, category, sport=None):
-        self.page.goto(config.BASE_URL, wait_until="domcontentloaded", timeout=30000)
+        response = self.page.goto(config.BASE_URL, wait_until="domcontentloaded", timeout=35000)
+        status = response.status if response is not None else None
+        if status is not None and status >= 400:
+            proxy_note = (
+                "Check CRICTRADER_PROXY (must be an active India HTTP proxy)."
+                if playwright_proxy()
+                else "Set CRICTRADER_PROXY to an India HTTP proxy (site blocks non-India server IPs)."
+            )
+            raise RuntimeError(f"ProTrader returned HTTP {status} for {config.BASE_URL}. {proxy_note}")
         try:
             self.page.locator("div.inPlayTab a.inTab").first.wait_for(state="visible", timeout=15000)
         except Exception:

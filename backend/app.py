@@ -442,7 +442,8 @@ def device_heartbeat():
 
 @app.get("/health")
 def health():
-    return jsonify({"ok": True})
+    from engine.proxy_config import proxy_server
+    return jsonify({"ok": True, "proxy_configured": bool(proxy_server())})
 
 
 if __name__ == "__main__":
