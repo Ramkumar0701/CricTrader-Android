@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+.env
+__pycache__/
+*.pyc
+backend/data/
+backend/backend/
+*.log
+expo-qr.png

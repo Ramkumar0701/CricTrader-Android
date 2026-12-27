@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "CricTrader Mobile",
+    "slug": "crictrader-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": { "backgroundColor": "#07111f" },
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.crictrader.mobile" },
+    "android": { "package": "com.crictrader.mobile", "adaptiveIcon": { "backgroundColor": "#07111f" } }
+  }
+}
